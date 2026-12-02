@@ -1,0 +1,31 @@
+/* NOVA - Parte B: arquivo criado na Parte B (ocorrências) */
+.formulario-ocorrencia {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.formulario-ocorrencia .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formulario-ocorrencia .campo-descricao {
+  flex: 1;
+  min-width: 240px;
+}
+
+.formulario-ocorrencia label {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.titulo-ocorrencias {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
