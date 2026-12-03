@@ -33,7 +33,7 @@ Correção: zerar o id antes de salvar.
 D7 - Rota /entrega/todas sem exigir ADMIN (item 4)
 Onde: EntregaController.listarTodas.
 Problema: qualquer atendente via as entregas de todos.
-Correção: exigir o perfil ADMIN com @PreAuthorize("hasAuthority('ADMIN')") ou na configuração de segurança. Usar hasAuthority e não hasRole, porque a autoridade é gravada como ADMIN, sem o prefixo ROLE_.
+Correção: exigir o perfil ADMIN com @PreAuthorize("hasAuthority('ADMIN')") ou na configuração de segurança. Usar hasAuthority e não hasRole, porque a autoridade é gravada como ADMIN, sem o prefixo ROLE\_.
 
 D8 - Rotas /usuario e /perfil abertas (item 4)
 Onde: ConfiguracaoSeguranca.securityFilterChain.
@@ -64,3 +64,31 @@ D13 - Códigos HTTP errados (item 7)
 Onde: GlobalExceptionHandler.
 Problema: toda RuntimeException virava 404. Senha errada, falta de permissão, enum inválido e JSON mal formado voltavam 404.
 Correção: criar NaoEncontradoException (404) e RegraNegocioException (400), e um handler para cada caso: 404 para não encontrado, 400 para regra de negócio, parâmetro inválido e JSON mal formado, 401 para email ou senha errados e 403 para acesso negado. Remover o handler genérico de RuntimeException.
+
+Backend, em backend/src/main/java/com/ifpr/backend/
+
+controller/AutenticacaoController.java (A)
+controller/EntregaController.java (A)
+controller/OcorrenciaController.java (B, novo)
+exception/GlobalExceptionHandler.java (A)
+exception/NaoEncontradoException.java (A, novo)
+exception/RegraNegocioException.java (A, novo)
+model/Entrega.java (A e B)
+model/Ocorrencia.java (B, novo)
+model/TipoOcorrencia.java (B, novo)
+repository/OcorrenciaRepository.java (B, novo)
+security/ConfiguracaoSeguranca.java (A)
+security/JwtService.java (A)
+service/EntregaService.java (A e B)
+service/OcorrenciaService.java (B, novo)
+service/UsuarioService.java (A)
+
+E também backend/src/main/resources/application.properties (A)
+
+Frontend, em frontend/src/
+
+components/DialogOcorrencias/DialogOcorrencias.jsx (B, novo)
+components/DialogOcorrencias/DialogOcorrencias.css (B, novo)
+pages/Entregas/Entregas.jsx (B)
+services/OcorrenciaService.js (B, novo)
+utils/formatadores.js (B)
