@@ -27,7 +27,7 @@ public class JwtService {
 
     @PostConstruct
     public void init() {
-        Keys.hmacShaKeyFor(secretKey.getBytes());
+        key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secretKey));
     }
 
     public String generateToken(String username) {
